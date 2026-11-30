@@ -1,8 +1,21 @@
 # Changelog
 
+## 1.9.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.8.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+### Fixed
+- `backend/app/core/telemetry.py`: import `BatchSpanProcessor` (was referenced
+  in `init_telemetry` but never imported, so OTLP span export raised
+  `NameError` at startup whenever `OTEL_EXPORTER_OTLP_ENDPOINT` was set).
+
+### Added
+- `backend/tests/test_telemetry_init.py`: covers processor registration with and
+  without a configured OTLP endpoint.
 
 ## 1.7.0 — work-in-progress checkpoint
 
