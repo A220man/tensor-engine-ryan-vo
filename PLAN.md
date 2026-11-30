@@ -63,7 +63,7 @@ Acceptance:
 
 Implementation: `backend/app/api/routes.py (traces export endpoint)`, `backend/app/core/telemetry.py (get_tracer_provider, extract_w3c_context)`
 
-Tests: `backend/tests/test_traces_export.py`
+Tests: `backend/tests/test_traces_export.py`, `backend/tests/test_telemetry_init.py`
 
 ### auth-oidc-keycloak — OIDC authentication with Keycloak
 

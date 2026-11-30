@@ -109,7 +109,12 @@
         "backend/app/core/telemetry.py (get_tracer_provider, extract_w3c_context)"
       ],
       "tests": [
-        "backend/tests/test_traces_export.py"
+        "backend/tests/test_traces_export.py",
+        "backend/tests/test_telemetry_init.py"
+      ],
+      "remaining": [
+        "audit_log_to_ocsf timestamp normalizer (str timestamps raise AttributeError)",
+        "trace-profile schema not wired into runtime validation"
       ]
     },
     {
