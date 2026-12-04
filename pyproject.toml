@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tensor-engine-ryan-vo"
+version = "1.10.0"
+
+[tool.setuptools.packages.find]
+where = ["backend/app"]
