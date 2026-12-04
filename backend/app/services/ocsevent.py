@@ -21,6 +21,17 @@ _EVENT_TYPE_UID_MAP = {
 }
 
 
+def _normalize_timestamp(ts) -> str:
+    """Convert a timestamp to ISO format string, handling both datetime and str inputs."""
+    if isinstance(ts, str):
+        # If it's already a string, return as-is (or parse if needed)
+        return ts
+    if isinstance(ts, datetime):
+        return ts.isoformat()
+    # Fallback: try isoformat if it has that method
+    return str(ts.isoformat()) if hasattr(ts, "isoformat") else str(ts)
+
+
 def audit_log_to_ocsf(audit: AuditLog) -> Dict[str, Any]:
     """
     Convert an AuditLog model instance into an OCSF event dictionary.
@@ -36,11 +47,7 @@ def audit_log_to_ocsf(audit: AuditLog) -> Dict[str, Any]:
 
     # Build the OCSF event structure.
     ocsf_event: Dict[str, Any] = {
-        "@timestamp": (
-            audit.timestamp.isoformat()
-            if audit.timestamp.tzinfo is None
-            else audit.timestamp.isoformat()
-        ),
+        "@timestamp": _normalize_timestamp(audit.timestamp),
         "event_id": str(audit.id),
         "event_uid": str(audit.id),
         "event_type_uid": event_type_uid,
@@ -57,4 +64,3 @@ def audit_log_to_ocsf(audit: AuditLog) -> Dict[str, Any]:
     }
 
     return ocsf_event
-
