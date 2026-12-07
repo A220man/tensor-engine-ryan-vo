@@ -1,0 +1,20 @@
+{
+  "title": "OCSF Trace Profile",
+  "type": "object",
+  "description": "OTel trace profile schema for trace correlation",
+  "version": "1.0.0",
+  "properties": {
+    "trace_id": {
+      "type": "string",
+      "description": "W3C trace ID in hex format"
+    },
+    "span_id": {
+      "type": "string",
+      "description": "W3C span ID in hex format"
+    },
+    "trace_state": {
+      "type": "string",
+      "description": "W3C trace state"
+    }
+  }
+}
