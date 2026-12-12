@@ -280,6 +280,7 @@ async def export_traces_for_supervisor() -> dict:
         "trace_id": context["trace_id"],
         "span_id": context["span_id"],
         "trace_state": context["trace_state"],
+        "trace_uid": f"{context["trace_id"]}-{context["span_id"]}",
         "export_status": "success",
     }
 

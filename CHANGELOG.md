@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.11.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -110,3 +114,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Traces export endpoint now returns actual trace context data instead of `SpanExportResult.SUCCESS`
 - Updated `export_traces_for_supervisor` to return `dict` with trace_id, span_id, trace_state, and export_status
+### [1.7.2] - 2026-12-12
+
+### Added
+- `POST /api/v1/traces/export` now includes `trace_uid` field combining trace_id and span_id for OCSF trace-profile schema compatibility with trace.uid correlation.
+
