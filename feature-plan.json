@@ -98,7 +98,7 @@
     {
       "id": "observability-tracing",
       "title": "Observability with trace correlation",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "OTel trace export from supervisor",
         "OCSF events with trace.uid correlation",
@@ -112,9 +112,7 @@
         "backend/tests/test_traces_export.py",
         "backend/tests/test_telemetry_init.py"
       ],
-      "remaining": [
-        "trace-profile schema not wired into runtime validation"
-      ]
+      "remaining": []
     },
     {
       "id": "auth-oidc-keycloak",
