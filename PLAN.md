@@ -54,7 +54,7 @@ Tests: `backend/tests/test_policy_service.py`, `backend/tests/test_policies.py`,
 
 ### observability-tracing — Observability with trace correlation
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - OTel trace export from supervisor
