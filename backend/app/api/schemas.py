@@ -144,3 +144,15 @@ class PaginatedResponse(BaseModel):
     page: int
     page_size: int
     total_pages: int
+# Keycloak Realm Import Schemas
+class KeycloakRealmImport(BaseModel):
+    """Payload for importing a Keycloak realm from exported JSON."""
+    realm_name: Optional[str] = Field(None, description="Optional realm name override; uses file realm if not specified")
+    override: bool = Field(False, description="Whether to override existing realm")
+
+
+class KeycloakRealmImportResponse(BaseModel):
+    """Response for realm import operation."""
+    success: bool = True
+    imported_realm: str
+    message: str = Field(default="Realm imported successfully")

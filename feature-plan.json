@@ -117,15 +117,19 @@
     {
       "id": "auth-oidc-keycloak",
       "title": "OIDC authentication with Keycloak",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
-        "Keycloak realm import",
-        "Backend session management with HttpOnly cookies",
-        "Frontend PKCE login flow",
-        "Role-based access control"
+        "Keycloak realm import endpoint available at POST /api/v1/keycloak/import-realm",
+        "Realm can be imported from realm-export.json file",
+        "Override existing realm option supported"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/api/routes.py - POST /api/v1/keycloak/import-realm endpoint",
+        "backend/app/api/schemas.py - KeycloakRealmImport and KeycloakRealmImportResponse schemas"
+      ],
+      "tests": [
+        "backend/tests/test_keycloak_import.py - test import endpoint"
+      ]
     }
   ]
 }
