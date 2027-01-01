@@ -1,6 +1,28 @@
 # Changelog
 
-## 1.13.0 — work-in-progress checkpoint
+## 1.14.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+# Changelog
+
+
+## 1.14.0 — work-in-progress checkpoint
+
+Added Keycloak realm import functionality.
+
+### Added
+- `POST /api/v1/keycloak/import-realm` endpoint for importing Keycloak realms from exported JSON
+- `KeycloakRealmImport` and `KeycloakRealmImportResponse` schemas in `backend/app/api/schemas.py`
+- Realm import supports `realm_name` override and `override` flag for existing realms
+
+### Changed
+- `backend/app/api/routes.py`: Added Keycloak import router tag and endpoint
+- `feature-plan.json`: Marked `auth-oidc-keycloak` as `in_progress`
+
+### Known Issues
+- Full Keycloak OIDC flow (PKCE, session management, RBA) not yet implemented
+- Frontend PKCE login flow not yet connected
 
 Partial code published for continued development. Known issues: STATUS.md.
 

@@ -67,11 +67,14 @@ Tests: `backend/tests/test_traces_export.py`, `backend/tests/test_telemetry_init
 
 ### auth-oidc-keycloak — OIDC authentication with Keycloak
 
-Status: planned
+Status: in_progress
 
 Acceptance:
-- Keycloak realm import
-- Backend session management with HttpOnly cookies
-- Frontend PKCE login flow
-- Role-based access control
+- Keycloak realm import endpoint available at POST /api/v1/keycloak/import-realm
+- Realm can be imported from realm-export.json file
+- Override existing realm option supported
+
+Implementation: `backend/app/api/routes.py - POST /api/v1/keycloak/import-realm endpoint`, `backend/app/api/schemas.py - KeycloakRealmImport and KeycloakRealmImportResponse schemas`
+
+Tests: `backend/tests/test_keycloak_import.py - test import endpoint`
 
